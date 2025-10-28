@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ordens de Pedido</title>
+</head>
+<body>
+    <div class="container">
+        <div class="subcontainer">
+            <nav>
+                <a href="/" class="nav-link">Status</a>
+                <a href="/config" class="nav-link">Q&A</a>
+                <a href="/menu" class="nav-link">Cardápio</a>
+                <a href="/printers" class="nav-link">Impressoras</a>
+            </nav>
+            <h1>Ordens de Pedido Recebidas</h1>
+            
+            <div class="settings-group" style="text-align: left; margin-top: 30px; border-top: 1px solid #ccc; padding-top: 20px;">
+                <h2>Relatório de Impressão por Período</h2>
+                <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 20px;">
+                    <div>
+                        <label for="date-from">De:</label>
+                        <input type="date" id="date-from" class="form-control">
+                    </div>
+                    <div>
+                        <label for="date-to">Até:</label>
+                        <input type="date" id="date-to" class="form-control">
+                    </div>
+                    <button id="print-report-btn" class="iniciar-conexao" style="background-color: #3f51b5; align-self: flex-end; max-width: 180px;">
+                        Imprimir Relatório
+                    </button>
+                </div>
+            </div>
+
+            <h3 id="order-message">Carregando ordens...</h3>
+            
+            <div id="orders-list">
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="orders.js"></script>
+</body>
+</html>

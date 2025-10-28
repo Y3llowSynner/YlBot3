@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YlBot - Status</title>
+</head>
+<body>
+    <div class="container">
+        <div class="subcontainer">
+            <nav>
+                <a href="/config" class="nav-link">Q&A</a>
+                <a href="/menu" class="nav-link">Cardápio</a>
+                <a href="/orders" class="nav-link">Ordens</a>
+                <a href="/printers" class="nav-link">Impressoras</a>
+            </nav>
+            <h1>Status do YlBot</h1>
+            
+            <div class="subcontainer2">
+                <p id="status-message" style="font-weight: bold;">Inicie a conexão...</p>
+                <img id="qrcode-img" style="max-width: 250px; margin-top: 10px; display: none;" />
+                
+                <button id="start-whatsapp" class="iniciar-conexao" style="background-color: #00a884;">
+                    Conectar WhatsApp
+                </button>
+                <button id="restart-whatsapp" class="iniciar-conexao" style="background-color: #2196f3; margin-top: 10px;">
+                    Reiniciar Conexão
+                </button>
+                <button id="disconnect-whatsapp" class="iniciar-conexao" style="background-color: #e53935; margin-top: 20px;">
+                    Desconectar Bot
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        const statusMessage = document.getElementById('status-message');
+        const qrcodeImg = document.getElementById('qrcode-img');
+        const startBtn = document.getElementById('start-whatsapp');
+        const restartBtn = document.getElementById('restart-whatsapp');
+        const disconnectBtn = document.getElementById('disconnect-whatsapp');
+
+        // FUNÇÃO PARA CHECAR O STATUS VIA API
+        async function checkStatusPeriodically() {
+            try {
+                const response = await fetch('/api/status');
+                const result = await response.json();
+                
+                statusMessage.textContent = result.message;
+                
+                if (result.connected) {
+                    statusMessage.style.color = '#00a884'; // Verde
+                    qrcodeImg.style.display = 'none';
+                } else {
+                    statusMessage.style.color = '#e53935'; // Vermelho
+                    // Não esconde o QR code se o QR event tiver sido disparado, 
+                    // mas o server.js já cuida disso.
+                }
+
+            } catch (error) {
+                console.error("Erro ao verificar status do bot:", error);
+                statusMessage.textContent = 'Erro de comunicação com o servidor!';
+                statusMessage.style.color = '#e53935';
+            }
+        }
+        
+        // Inicializa a verificação e repete a cada 3 segundos (3000ms)
+        checkStatusPeriodically(); 
+        setInterval(checkStatusPeriodically, 3000); 
+
+        // ----------------------------------------------------
+        // LISTENERS SOCKET.IO (Ainda são necessários para eventos em tempo real)
+        // ----------------------------------------------------
+
+        socket.on('qrcode', (data) => {
+            statusMessage.textContent = 'Aponte a câmera do seu WhatsApp para o QR Code abaixo:';
+            qrcodeImg.src = 'data:image/png;base64,' + data;
+            qrcodeImg.style.display = 'block';
+            statusMessage.style.color = '#333';
+        });
+
+        socket.on('ready', (msg) => {
+            statusMessage.textContent = msg;
+            statusMessage.style.color = '#00a884';
+            qrcodeImg.style.display = 'none';
+            // Garante que o intervalo pegue o status correto imediatamente
+            checkStatusPeriodically(); 
+        });
+
+        socket.on('desconectado', (msg) => {
+            statusMessage.textContent = msg;
+            statusMessage.style.color = '#e53935';
+            qrcodeImg.style.display = 'none';
+        });
+
+        // ----------------------------------------------------
+        // LÓGICA DOS BOTÕES (Inalterada)
+        // ----------------------------------------------------
+        
+        startBtn.addEventListener('click', () => {
+            statusMessage.textContent = 'Iniciando cliente...';
+            statusMessage.style.color = '#333';
+            socket.emit('start-whatsapp');
+        });
+
+        restartBtn.addEventListener('click', () => {
+            statusMessage.textContent = 'Reiniciando cliente...';
+            statusMessage.style.color = '#333';
+            socket.emit('restart-whatsapp');
+        });
+        
+        disconnectBtn.addEventListener('click', () => {
+            socket.emit('disconnect-whatsapp');
+        });
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações de Impressora</title>
+</head>
+<body>
+    <div class="container">
+        <div class="subcontainer">
+            <nav>
+                <a href="/" class="nav-link">Status</a>
+                <a href="/config" class="nav-link">Q&A</a>
+                <a href="/menu" class="nav-link">Cardápio</a>
+                <a href="/orders" class="nav-link">Ordens</a>
+            </nav>
+            <h1>Configurações de Impressora</h1>
+            
+            <p style="color: #e53935; font-weight: bold;">
+                NOTA: A impressão é realizada através do comando nativo do navegador (Ctrl+P) formatando a comanda para o padrão térmico.
+            </p>
+
+            <div class="settings-group" style="text-align: left; margin-top: 30px;">
+                <h2>Impressão Automática</h2>
+                <label for="auto-print-checkbox" style="display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="auto-print-checkbox" style="width: auto;">
+                    Ativar impressão automática de novas ordens
+                </label>
+                <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                    Se ativado, cada novo pedido recebido tentará abrir a janela de impressão automaticamente. Requer que esta aba do navegador esteja aberta.
+                </p>
+                <button id="save-print-config" class="iniciar-conexao" style="background-color: #2196f3; margin-top: 20px;">Salvar Configuração</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="printers.js"></script>
+</body>
+</html>

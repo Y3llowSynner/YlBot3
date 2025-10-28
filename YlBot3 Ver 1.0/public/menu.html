@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Cardápio</title>
+    <style>
+        .menu-item {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+        }
+        .menu-item label {
+            display: block;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .menu-item input {
+            width: 90%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+        .add-btn {
+            background-color: #00a884;
+            margin-top: 20px;
+        }
+        .remove-btn {
+            background-color: #e53935;
+            color: white;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            float: right;
+            margin-top: 5px;
+        }
+        .input-group {
+            display: flex;
+            gap: 20px;
+        }
+        .input-group > div {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="subcontainer">
+            <nav>
+                <a href="/" class="nav-link">Status</a>
+                <a href="/config" class="nav-link">Q&A</a>
+                <a href="/orders" class="nav-link">Ordens</a>
+            </nav>
+            <h1>Gerenciar Cardápio</h1>
+            <p>Os itens do cardápio são numerados automaticamente e usados para a compra no bot.</p>
+            
+            <div id="menu-list">
+            </div>
+
+            <button id="add-item" class="add-btn iniciar-conexao">Adicionar Novo Item</button>
+            <button id="save-menu" class="iniciar-conexao" style="background-color: #2196f3;">Salvar Cardápio</button>
+
+            <p style="margin-top: 20px; color: #e53935;">*Para que o bot use o novo cardápio, o servidor precisa ser reiniciado.</p>
+        </div>
+    </div>
+    
+    <script src="menu.js"></script>
+</body>
+</html>
